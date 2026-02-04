@@ -1,0 +1,93 @@
+body {
+    font-family: 'Dancing Script', cursive;
+    background: linear-gradient(to bottom, #FFB6C1, #800020);
+    color: #800020;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    overflow: hidden;
+}
+.envelope {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: transform 0.5s;
+    background-image: url('envelope-bg.png'); /* New background behind the envelope */
+    background-size: cover;
+    background-position: center;
+    padding: 20px; /* Adds space around the envelope image */
+    border-radius: 15px;
+}
+.envelope-img {
+    width: 400px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+}
+.invitation {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    max-width: 600px;
+    margin: 50px auto;
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1s ease-in-out forwards;
+}
+.invitation.show {
+    background-image: url('letter-bg.png');
+    background-size: cover;
+    background-position: center;
+}
+.invitation h1 {
+    font-size: 2.5em;
+    color: #800020;
+}
+.invitation p {
+    font-size: 1.2em;
+    line-height: 1.5;
+}
+.qr-code {
+    width: 150px;
+    height: auto;
+    margin-top: 10px;
+}
+.hidden {
+    display: none;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.firework {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: burst 2s ease-out forwards;
+}
+.firework.pink { background: #FFB6C1; }
+.firework.red { background: #FF0000; }
+.firework.silver { background: #C0C0C0; }
+@keyframes burst {
+    0% { opacity: 1; transform: scale(0) translateY(0); }
+    50% { opacity: 1; transform: scale(1) translateY(-100px); }
+    100% { opacity: 0; transform: scale(0) translateY(-200px); }
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('hearts-flowers-bg.png');
+    background-size: cover;
+    opacity: 0.1;
+    z-index: -1;
+}
